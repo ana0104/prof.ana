@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://yfeocssnbnunvetjtcfq.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Painel de aprovação · Profª Ana Clara</title>
+<link rel="icon" href="../icones/icone-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1B1F3B; --muted: #565c7d; --line: #DCDEE8; --blue: #2457D6; --bad: #C22F45; --ok: #157347; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 500 17px/1.5 "Nunito", system-ui, sans-serif; }
+  [hidden] { display: none !important; }
+  .page { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+  .topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .marca { font: 400 1.5rem/1 "Bangers", Impact, sans-serif; letter-spacing: 1.2px; }
+  .marca + strong { margin-left: 12px; }
+  a, .link { color: var(--blue); font: inherit; font-weight: 700; }
+  .link { padding: 10px 0; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+  .link.perigo { color: var(--bad); }
+  .muted { color: var(--muted); }
+  section { margin-top: 32px; }
+  h1 { margin: 0 0 8px; font-size: 1.5rem; line-height: 1.2; }
+  h2 { margin: 0 0 10px; font-size: 1.25rem; line-height: 1.25; }
+  .conta { display: inline-block; min-width: 28px; padding: 2px 9px; margin-left: 4px; font-size: .9rem; text-align: center; color: #fff; background: var(--blue); border-radius: 99px; }
+  .linhas { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .linha { padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; }
+  .linha.lado { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .linha > div:first-child { min-width: 0; flex: 1 1 260px; overflow-wrap: anywhere; }
+  .acoes { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .aparelhos { list-style: none; margin: 8px 0 0; padding: 0; }
+  .aparelhos li { display: flex; justify-content: space-between; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-height: 44px; border-top: 1px solid var(--line); }
+  .etq { display: inline-block; margin-left: 6px; padding: 1px 9px; font-size: .82rem; font-weight: 700; color: var(--ok); background: #E4F6EC; border-radius: 99px; }
+  .etq.atencao { color: #7A5600; background: #FFF1CC; }
+  .btn { min-height: 44px; padding: 8px 20px; font: inherit; font-weight: 800; color: #fff; background: var(--blue); border: 0; border-radius: 999px; cursor: pointer; }
+  .btn:hover { filter: brightness(1.08); } .btn:disabled, .link:disabled { opacity: .55; cursor: progress; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .msg { margin: 12px 0; padding: 10px 14px; border-radius: 10px; font-weight: 700; color: var(--bad); background: #FDE9EC; }
+  .msg.ok { color: var(--ok); background: #E4F6EC; }
+  .codigo { display: block; font-size: 1.9rem; letter-spacing: .15em; line-height: 1.3; }
+  .cartao { max-width: 440px; margin: 8vh auto 0; padding: 24px; border: 1px solid var(--line); border-radius: 18px; }
+  label { display: block; margin: 16px 0 6px; font-weight: 800; }
+  input { width: 100%; padding: 12px 14px; font: inherit; font-size: 1.3rem; letter-spacing: .12em; color: var(--ink); border: 1.5px solid #9CA1BC; border-radius: 10px; }
+  form .btn { width: 100%; margin-top: 14px; }
+</style>
+</head>
+<body>
+<main class="page" id="entrar" hidden>
+  <div class="cartao">
+    <span class="marca">Prof<span style="font-size:.6em;vertical-align:.5em">a</span> Ana Clara</span>
+    <h1 style="margin-top:16px">Painel de aprovação</h1>
+    <p class="muted">Área só da professora. Funciona em até 2 aparelhos. Se o painel já abre em outro aparelho, toque nele em “Liberar outro aparelho” e digite o código aqui. Se é a primeira vez, receba o código no seu e-mail.</p>
+    <form id="form-codigo">
+      <label for="codigo">Código do painel</label>
+      <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="000000" required>
+      <div id="msg-entrar" class="msg" role="alert" hidden></div>
+      <button class="btn">Liberar este aparelho</button>
+    </form>
+    <button class="link" id="por-email" type="button">Receber o código no meu e-mail</button>
+  </div>
+</main>
+
+<main class="page" id="painel" hidden>
+  <header class="topo">
+    <span><span class="marca">Prof<span style="font-size:.6em;vertical-align:.5em">a</span> Ana Clara</span> <strong>Painel de aprovação</strong></span>
+    <a href="../">Ver a plataforma</a>
+  </header>
+  <p class="muted">Cada pedido é um <b>aparelho</b>. Quando a pessoa te mandar o e-mail pelo WhatsApp, confira se ela comprou, procure o e-mail abaixo e toque em <b>Aprovar aparelho</b>. A tela dela abre a plataforma sozinha.</p>
+  <div id="msg-painel" class="msg" role="alert" hidden></div>
+  <section><h2>Aparelhos aguardando liberação <span class="conta" id="n-pedidos">0</span></h2><ul class="linhas" id="pedidos"></ul></section>
+  <section><h2>Famílias e aparelhos liberados <span class="conta" id="n-familias">0</span></h2><ul class="linhas" id="familias"></ul></section>
+  <section>
+    <h2>Aparelhos com acesso a este painel <span class="conta" id="n-painel"></span></h2>
+    <p class="muted">O painel só abre nestes aparelhos. Eles também podem usar a plataforma.</p>
+    <div id="novo-codigo" class="msg ok" role="status" hidden></div>
+    <button class="btn" id="gerar" type="button">Liberar outro aparelho: gerar código</button>
+    <ul class="linhas" id="aparelhos-painel"></ul>
+  </section>
+</main>
+
+<script>
+  const FUNCAO = "https://yfeocssnbnunvetjtcfq.supabase.co/functions/v1/painel";
+  const $ = (id) => document.getElementById(id);
+  const guarda = {
+    ler(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    gravar(k, v) { try { localStorage.setItem(k, v); } catch {} },
+    apagar(k) { try { localStorage.removeItem(k); } catch {} },
+  };
+  const novo = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const data = (d) => new Date(d).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" });
+  // Cria elemento só com texto: nada do que a pessoa digitou vira código na página
+  function el(tag, classe, ...filhos) { const e = document.createElement(tag); if (classe) e.className = classe; e.append(...filhos.filter((f) => f != null && f !== false)); return e; }
+
+  async function chamar(dados) {
+    let r, j = {};
+    try { r = await fetch(FUNCAO, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) }); }
+    catch { throw new Error("Sem conexão. Confira a internet e tente de novo."); }
+    try { j = await r.json(); } catch {}
+    if (!r.ok) throw Object.assign(new Error(j.erro || "Algo deu errado. Tente de novo."), { motivo: j.motivo });
+    return j;
+  }
+  function aviso(id, texto, ok) { const e = $(id); e.hidden = !texto; e.textContent = texto || ""; e.classList.toggle("ok", !!ok); }
+
+  let mexendo = 0, armado = false;
+  function botao(texto, classe, acao, id, confirma) {
+    const b = el("button", classe, texto);
+    b.type = "button";
+    let certeza = !confirma;
+    b.onclick = async () => {
+      if (!certeza) {
+        certeza = armado = true; b.textContent = confirma;
+        setTimeout(() => { certeza = armado = false; b.textContent = texto; }, 4000);
+        return;
+      }
+      b.disabled = true; mexendo++; aviso("msg-painel", "");
+      try { await chamar({ acao, id, token: guarda.ler("cracha") }); }
+      catch (e) { b.disabled = false; aviso("msg-painel", e.message); }
+      finally { mexendo--; armado = false; }
+      carregar();
+    };
+    return b;
+  }
+  const vazio = (t) => el("li", "muted", t);
+
+  function mostrar(d) {
+    $("n-pedidos").textContent = d.pedidos.length;
+    $("pedidos").replaceChildren(...(d.pedidos.length ? d.pedidos.map((p) => el("li", "linha lado",
+      el("div", "", el("b", "", p.nome), el("span", "muted", ` · ${p.email} · ${p.rotulo || "Aparelho"} · pediu em ${data(p.em)}`),
+        p.familia && el("span", "etq atencao", `novo aparelho de família já liberada (${p.familia}: ${p.aparelhos} de ${p.limite})`)),
+      el("div", "acoes", botao("Aprovar aparelho", "btn", "aprovar", p.id), botao("Apagar pedido", "link perigo", "apagar", p.id)))) : [vazio("Nenhum aparelho aguardando.")]));
+    $("n-familias").textContent = d.familias.length;
+    $("familias").replaceChildren(...(d.familias.length ? d.familias.map((f) => el("li", "linha",
+      el("div", "", el("b", "", f.nome), el("span", "muted", ` · ${f.email} · ${f.aparelhos.length} ${f.aparelhos.length === 1 ? "aparelho" : "aparelhos"}`), !f.ativa && el("span", "etq atencao", "acesso pausado")),
+      el("ul", "aparelhos", ...f.aparelhos.map((a) => el("li", "",
+        el("span", "muted", `${a.nome || "Aparelho"} · ${a.rotulo} · último uso ${data(a.uso)}`),
+        a.este ? el("span", "etq", "este aparelho") : a.painel ? el("span", "etq", "tem o painel") : botao("Bloquear este aparelho", "link perigo", "bloquear", a.id, "Toque de novo para bloquear")))))) : [vazio("Ainda não há famílias liberadas.")]));
+    $("n-painel").textContent = `${d.painel.length} de 2`;
+    $("gerar").hidden = d.painel.length >= 2;
+    if (d.painel.length >= 2) $("novo-codigo").hidden = true;
+    $("aparelhos-painel").replaceChildren(...d.painel.map((a) => el("li", "linha lado",
+      el("div", "", el("b", "", a.rotulo), a.este && el("span", "etq", "este aparelho"), el("span", "muted", ` · liberado em ${data(a.em)} · último uso ${data(a.uso)}`)),
+      !a.este && botao("Remover", "link perigo", "remover", a.id, "Toque de novo para remover"))));
+  }
+
+  async function carregar() {
+    const token = guarda.ler("cracha");
+    try {
+      if (!token) throw Object.assign(new Error(), { motivo: "painel" });
+      const d = await chamar({ acao: "dados", token });
+      if (mexendo || armado) return;
+      guarda.gravar("painel", "1");
+      mostrar(d);
+      $("entrar").hidden = true; $("painel").hidden = false;
+    } catch (e) {
+      if (e.motivo === "painel") { guarda.apagar("painel"); $("painel").hidden = true; $("entrar").hidden = false; }
+      else if (!$("painel").hidden) aviso("msg-painel", e.message);
+      else { $("entrar").hidden = false; aviso("msg-entrar", e.message); }
+    }
+  }
+
+  $("gerar").onclick = async (ev) => {
+    const b = ev.currentTarget; b.disabled = true; aviso("msg-painel", "");
+    try {
+      const { codigo } = await chamar({ acao: "codigo", token: guarda.ler("cracha") });
+      $("novo-codigo").replaceChildren("Código: ", el("b", "codigo", codigo), "No outro aparelho, abra ", el("b", "", "ana0104.github.io/prof.ana/painel"), " e digite este código. Vale por 10 minutos.");
+      $("novo-codigo").hidden = false; b.textContent = "Gerar outro código";
+    } catch (e) { aviso("msg-painel", e.message); }
+    b.disabled = false;
+  };
+  $("form-codigo").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const b = ev.target.querySelector("button"); b.disabled = true; aviso("msg-entrar", "");
+    const parear = async (token) => { await chamar({ acao: "parear", codigo: $("codigo").value, token }); guarda.gravar("cracha", token); guarda.apagar("pedido_token"); };
+    try {
+      try { await parear(guarda.ler("cracha") || novo()); }
+      catch (e) { if (e.motivo !== "token") throw e; await parear(novo()); }
+      $("codigo").value = ""; await carregar();
+    } catch (e) { aviso("msg-entrar", e.message); }
+    b.disabled = false;
+  };
+  $("por-email").onclick = async (ev) => {
+    const b = ev.currentTarget; b.disabled = true; aviso("msg-entrar", "");
+    try { await chamar({ acao: "codigo_email" }); aviso("msg-entrar", "Mandei um código de 8 números para o seu e-mail. Digite aqui em até 10 minutos.", true); $("codigo").focus(); }
+    catch (e) { aviso("msg-entrar", e.message); }
+    b.disabled = false;
+  };
+  carregar();
+  setInterval(() => { if (!document.hidden && !$("painel").hidden) carregar(); }, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) carregar(); });
+</script>
+</body>
+</html>

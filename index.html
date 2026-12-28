@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Área das Famílias · Profª Ana Clara</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="6º ano">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@700&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -183,8 +188,8 @@
   /* ---------- Computador e tablet ---------- */
   @media (min-width: 640px) {
     .wrap { max-width: 1000px; padding: 28px 32px 56px; }
-    #tela-entrar .painel, #tela-codigo .painel, .rodape { max-width: 480px; margin-left: auto; margin-right: auto; }
-    #tela-entrar .painel, #tela-codigo .painel { margin-top: 56px; padding: 30px 30px 26px; }
+    #tela-entrar .painel, #tela-espera .painel, .rodape { max-width: 480px; margin-left: auto; margin-right: auto; }
+    #tela-entrar .painel, #tela-espera .painel { margin-top: 56px; padding: 30px 30px 26px; }
     .boasvindas { margin: 48px 0 30px; }
     .lista { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
     .mod { padding: 20px 18px; }
@@ -255,7 +260,7 @@
   @media (min-width: 1024px) { .nome { top: calc(.181em - 2px); } .whats { font-size: .78rem; padding: 3px 13px 3px 10px; } }
   /* ---------- Telas de entrada: mesmo estilo de caderno do resto do site ---------- */
   #tela-entrar .painel + .painel { margin-top: 24px; }
-  #tela-entrar h1, #tela-codigo h1 { font-size: clamp(1.7rem, 7.5vw, 2rem); margin-bottom: 4px; }
+  #tela-entrar h1, #tela-espera h1 { font-size: clamp(1.7rem, 7.5vw, 2rem); margin-bottom: 4px; }
   /* cartão do login na mesma escala do cartão de compra */
   #tela-entrar .painel { padding: 16px; }
   #tela-entrar .sub { margin: 0 0 8px; font-size: .9rem; line-height: 1.4; }
@@ -288,20 +293,20 @@
   #responsavel { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a90b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E"); }
   /* entrada suave */
   @keyframes sobe { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  #tela-entrar.ativa .painel, #tela-codigo.ativa .painel { animation: sobe .55s cubic-bezier(.2,.7,.2,1) both; }
+  #tela-entrar.ativa .painel, #tela-espera.ativa .painel { animation: sobe .55s cubic-bezier(.2,.7,.2,1) both; }
   #tela-entrar.ativa .painel + .painel { animation-delay: .12s; }
-  @media (prefers-reduced-motion: reduce) { #tela-entrar.ativa .painel, #tela-codigo.ativa .painel { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { #tela-entrar.ativa .painel, #tela-espera.ativa .painel { animation: none; } }
   /* computador/tablet: caixas na largura da grade das atividades, em vez de uma coluna estreita no meio */
   @media (min-width: 640px) {
     #tela-entrar .painel { max-width: 1400px; margin-left: 0; margin-right: 0; }
-    #tela-codigo .painel, .rodape { max-width: 760px; margin-left: 0; margin-right: 0; }
+    #tela-espera .painel, .rodape { max-width: 760px; margin-left: 0; margin-right: 0; }
     .rodape { text-align: left; }
     #tela-entrar .painel + .painel { margin-top: 24px; }
     .painel-compra .comprar { max-width: 440px; margin-left: auto; margin-right: auto; }
   }
   @media (min-width: 800px) {
     #tela-entrar .painel { padding: 28px 32px; }
-    #tela-entrar h1, #tela-codigo h1, .painel-compra h2 { font-size: 2.3rem; }
+    #tela-entrar h1, #tela-espera h1, .painel-compra h2 { font-size: 2.3rem; }
     .compra-topo { gap: 32px; }
     .painel-compra .nota, #tela-entrar .sub { font-size: 1rem; }
     .preco { width: 112px; height: 112px; }
@@ -321,6 +326,44 @@
   .comprar:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
   .comprar:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
   .comprar:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  /* ---------- Aguardando aprovação ---------- */
+  #tela-espera { text-align: center; }
+  #tela-espera .painel { max-width: 560px; margin-top: 24px; }
+  #tela-espera h1 { font-size: clamp(1.7rem, 7.5vw, 2.1rem); }
+  #tela-espera .sub { margin: 8px 0 16px; }
+  .relogio { width: 64px; height: 64px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 50%; color: #1B1F3B; background: var(--yellow); border: 3px solid var(--ink); }
+  .relogio svg { width: 34px; height: 34px; }
+  .email-caixa { display: grid; gap: 2px; padding: 10px 12px; border: 2px dashed var(--muted); border-radius: 8px; overflow-wrap: anywhere; }
+  .email-caixa span { font-size: .8rem; font-weight: 700; color: var(--muted); }
+  #tela-espera .btn { margin-top: 14px; color: var(--ink); background: var(--paper); }
+  .miudo { margin: 16px 0 0; font-size: .88rem; font-weight: 600; line-height: 1.45; color: var(--muted); }
+  #tela-espera .comprar { margin: 18px 0 0; }
+  @media (min-width: 640px) { #tela-espera .painel { padding: 28px 32px; margin-left: auto; margin-right: auto; } #tela-entrar .app-faixa + .painel { margin-top: 24px; } }
+  .ir-painel[hidden] { display: none; }
+  .ir-painel { display: inline-block; margin-top: 28px; padding: 10px 0; font-weight: 800; color: var(--blue); }
+  /* ---------- Baixe o app ---------- */
+  .app-faixa { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 10px 6px 10px 12px; max-width: 1400px; background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; }
+  .app-faixa[hidden] { display: none; }
+  #tela-lista .app-faixa { margin-top: 32px; max-width: 440px; }
+  .app-faixa img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+  .app-faixa p { margin: 0; flex: 1; min-width: 0; font-weight: 800; line-height: 1.2; }
+  .app-faixa small { display: block; margin-top: 2px; font-size: .8rem; font-weight: 600; color: var(--muted); line-height: 1.3; }
+  .app-instalar { flex: none; min-height: 44px; padding: 0 16px; font: inherit; font-weight: 800; font-size: .95rem; color: #fff; background: #2F6FEB; border: 0; border-radius: 999px; cursor: pointer; }
+  .app-fechar { flex: none; width: 40px; height: 44px; font: inherit; font-size: 1.4rem; line-height: 1; color: var(--muted); background: none; border: 0; cursor: pointer; }
+  .app-instalar:focus-visible, .app-fechar:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  @media (display-mode: standalone) { .app-faixa { display: none; } }
+  #app-passos { width: min(440px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 22px 20px; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; }
+  #app-passos::backdrop { background: rgba(20,24,51,.55); }
+  #app-passos h2 { margin: 0; font: 400 1.7rem/1.1 "Bangers", Impact, sans-serif; letter-spacing: 1.2px; }
+  #app-passos > p { margin: 6px 0 14px; font-size: .92rem; font-weight: 600; color: var(--muted); line-height: 1.4; }
+  #app-passos ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  #app-passos li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; }
+  #app-passos li > b { width: 30px; height: 30px; display: grid; place-items: center; color: #fff; background: #2F6FEB; border-radius: 50%; }
+  #app-passos strong { display: block; line-height: 1.3; }
+  #app-passos li small { display: block; margin-top: 2px; font-size: .88rem; font-weight: 600; color: var(--muted); line-height: 1.35; }
+  .app-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 9px 12px; font-size: .92rem; font-weight: 700; border: 1.5px solid var(--dots); border-radius: 9px; }
+  .app-linha svg { width: 22px; height: 22px; flex: none; color: var(--blue); }
+  .app-linha img { width: 34px; height: 34px; border-radius: 8px; }
 </style>
 </head>
 <body>
@@ -340,6 +383,7 @@
   </header>
 
   <section id="tela-entrar" class="tela">
+    <div class="app-faixa" data-onde="entrar" hidden></div>
     <div class="painel painel-compra">
       <div class="compra-topo">
         <div class="compra-texto">
@@ -357,39 +401,33 @@
 
     <div class="painel">
       <h1>Para quem já comprou:</h1>
-      <p class="sub">Digite seu e-mail e o nome do usuário. Depois, avise a professora pelo WhatsApp e ela te manda o código.</p>
+      <p class="sub">Sem senha: digite seu nome e e-mail e peça a aprovação deste aparelho pelo WhatsApp.</p>
       <form id="form-entrar">
         <label for="email">E-mail</label>
         <input id="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
         <label for="responsavel">Nome do usuário</label>
         <input id="responsavel" type="text" maxlength="60" autocomplete="name" placeholder="Ex.: Maria Silva" required>
-        <button class="btn" type="submit">Pedir código</button>
+        <button class="btn" type="submit">Pedir acesso</button>
       </form>
       <div id="msg-entrar" class="msg"></div>
     </div>
   </section>
 
-  <section id="tela-codigo" class="tela">
+  <section id="tela-espera" class="tela">
     <div class="painel">
-      <h1>Quase lá!</h1>
-      <ol class="passos">
-        <li><b>1</b><span>Toque no botão verde abaixo e avise a professora pelo WhatsApp que você pediu o código.</span></li>
-        <li><b>2</b><span>Pode sair desta página e ficar tranquilo(a): ela responde com um código de 6 números em até 24 horas.</span></li>
-        <li><b>3</b><span>Quando receber, volte aqui neste mesmo aparelho e digite o código.</span></li>
-      </ol>
+      <div class="relogio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <h1>Aguardando aprovação</h1>
+      <p class="sub"><span id="espera-nome"></span> pedido foi recebido! Para liberar o acesso neste aparelho, mande uma mensagem no WhatsApp com o <span style="white-space:nowrap">e-mail</span> que você cadastrou.</p>
+      <div class="email-caixa"><span>E-mail cadastrado</span><strong id="espera-email"></strong></div>
       <a id="botao-avisar" class="comprar" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-          Avisar no WhatsApp
-        </a>
-      <form id="form-codigo">
-        <label for="codigo">Código</label>
-        <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="······" required>
-        <button class="btn" type="submit">Liberar aparelho</button>
-      </form>
-      <div id="msg-codigo" class="msg"></div>
-      <button id="pedir-de-novo" class="link" type="button">Pedir outro código</button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Pedir aprovação no WhatsApp
+      </a>
+      <button id="verificar" class="btn" type="button">Já fui aprovado(a)? Verificar agora</button>
+      <div id="msg-espera" class="msg" role="status"></div>
+      <p class="miudo">Assim que seu aparelho for aprovado, esta tela abre a plataforma sozinha. Pode fechar a página e voltar depois, neste mesmo aparelho: seu pedido fica guardado aqui.</p>
+      <button id="pedir-de-novo" class="link" type="button">Digitei meus dados errado, quero pedir de novo</button>
     </div>
-    <p class="rodape">O código vale por 24 horas e só funciona neste aparelho. Seu pedido fica guardado aqui, então pode fechar a página.</p>
   </section>
 
   <section id="tela-lista" class="tela">
@@ -399,6 +437,8 @@
     </div>
     <ul id="lista-sites" class="lista"></ul>
     <div id="msg-lista" class="msg"></div>
+    <div class="app-faixa" data-onde="lista" hidden></div>
+    <a id="ir-painel" class="ir-painel" href="painel/" hidden>Painel de aprovação</a>
   </section>
 </div>
 
@@ -415,6 +455,7 @@
 
 <script>
   const FUNCAO = SUPABASE_URL.replace(/\/+$/, "") + "/functions/v1/acesso";
+  const PAINEL = SUPABASE_URL.replace(/\/+$/, "") + "/functions/v1/painel";
   const $ = (id) => document.getElementById(id);
   const CORES = [
     ["#2F6FEB", "#DDEBFF"], ["#FF5C8A", "#FFE1EA"], ["#1F9E6E", "#DDF7EC"], ["#E8A400", "#FFF1C2"],
@@ -430,7 +471,7 @@
   function linkWhatsApp(tela) {
     let texto = "Olá, professora!";
     if (tela === "tela-entrar") texto = "Olá, professora! Quero saber mais sobre as atividades.";
-    if (tela === "tela-codigo") texto = "Olá, professora! Sou " + (guarda.ler("pedido_responsavel") || "usuário") + ". Pedi o código de acesso para o e-mail " + (guarda.ler("pedido_email") || "") + ".";
+    if (tela === "tela-espera") texto = "Olá, professora! Sou " + (guarda.ler("pedido_responsavel") || "usuário") + " e acabei de pedir acesso à plataforma. Meu e-mail é " + (guarda.ler("pedido_email") || "") + ". Pode aprovar meu aparelho?";
     return "https://wa.me/" + WHATSAPP_PROFESSORA + "?text=" + encodeURIComponent(texto);
   }
 
@@ -438,7 +479,7 @@
     document.querySelectorAll(".tela").forEach((t) => t.classList.remove("ativa"));
     $(tela).classList.add("ativa");
     document.body.dataset.tela = tela;
-    $("botao-avisar").href = linkWhatsApp("tela-codigo");
+    $("botao-avisar").href = linkWhatsApp("tela-espera");
     $("botao-comprar").href = "https://wa.me/" + WHATSAPP_PROFESSORA + "?text=" +
       encodeURIComponent("Olá, professora! Recebi o link da Área das Famílias e quero comprar o meu acesso.");
     window.scrollTo(0, 0);
@@ -450,10 +491,10 @@
     el.textContent = texto || "";
   }
 
-  async function chamar(dados) {
+  async function chamar(dados, funcao = FUNCAO) {
     let r;
     try {
-      r = await fetch(FUNCAO, {
+      r = await fetch(funcao, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(dados),
@@ -476,7 +517,10 @@
     try { await tarefa(); } finally { botao.disabled = false; }
   }
 
-  // ---------- 1. Pedir código ----------
+  // ---------- 1. Pedir acesso ----------
+  // A identificação nasce aqui, neste aparelho, e só passa a valer quando a professora aprova no painel.
+  const novaIdentificacao = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, "0")).join("");
+
   $("form-entrar").addEventListener("submit", (ev) => {
     ev.preventDefault();
     const botao = ev.submitter || ev.target.querySelector("button");
@@ -489,53 +533,66 @@
         return;
       }
       try {
-        // "apelido" segue indo junto (mesmo valor) para o servidor antigo continuar funcionando
-        const r = await chamar({ acao: "pedir_codigo", email, responsavel, apelido: responsavel });
-        guarda.gravar("pedido_id", r.pedido_id);
+        const token = novaIdentificacao();
+        await chamar({ acao: "pedir", token, nome: responsavel, email }, PAINEL);
+        guarda.gravar("pedido_token", token);
         guarda.gravar("pedido_email", email);
         guarda.gravar("pedido_responsavel", responsavel);
-        abrirTelaCodigo();
+        abrirEspera();
       } catch (e) {
         aviso("msg-entrar", e.message);
       }
     });
   });
 
-  function abrirTelaCodigo() {
-    $("codigo").value = "";
-    aviso("msg-codigo", "");
-    mostrar("tela-codigo");
-    $("codigo").focus();
+  // ---------- 2. Aguardando aprovação ----------
+  let vigia = 0;
+  function abrirEspera() {
+    const nome = (guarda.ler("pedido_responsavel") || "").split(" ")[0];
+    $("espera-nome").textContent = nome ? nome + ", seu" : "Seu";
+    $("espera-email").textContent = guarda.ler("pedido_email") || "";
+    aviso("msg-espera", "");
+    mostrar("tela-espera");
+    clearInterval(vigia);
+    vigia = setInterval(conferirPedido, 20000);
   }
 
-  // ---------- 2. Confirmar código ----------
-  $("form-codigo").addEventListener("submit", (ev) => {
-    ev.preventDefault();
-    const botao = ev.submitter || ev.target.querySelector("button");
-    ocupado(botao, async () => {
-      aviso("msg-codigo", "");
-      try {
-        const r = await chamar({
-          acao: "confirmar_codigo",
-          pedido_id: guarda.ler("pedido_id"),
-          codigo: $("codigo").value,
-        });
-        guarda.gravar("cracha", r.token);
-        guarda.apagar("pedido_id");
-        carregarLista();
-      } catch (e) {
-        aviso("msg-codigo", e.message);
+  let conferindo = false;
+  async function conferirPedido(avisar) {
+    const token = guarda.ler("pedido_token");
+    if (!token || conferindo || document.body.dataset.tela !== "tela-espera") return;
+    conferindo = true;
+    try {
+      const { situacao } = await chamar({ acao: "situacao", token }, PAINEL);
+      if (situacao === "liberado") {
+        clearInterval(vigia);
+        guarda.gravar("cracha", token);
+        guarda.apagar("pedido_token");
+        await carregarLista();
+      } else if (situacao === "nenhum") {
+        voltarAoPedido("Seu pedido não está mais na lista. Peça de novo ou fale com a professora.");
+      } else if (avisar === true) {
+        aviso("msg-espera", "Ainda não. Assim que a professora aprovar, a plataforma abre aqui.", "info");
       }
-    });
-  });
+    } catch (e) {
+      if (avisar === true) aviso("msg-espera", e.message);
+    } finally {
+      conferindo = false;
+    }
+  }
+  $("verificar").addEventListener("click", (ev) => ocupado(ev.currentTarget, () => conferirPedido(true)));
+  window.addEventListener("focus", () => conferirPedido());
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) conferirPedido(); });
 
-  $("pedir-de-novo").addEventListener("click", () => {
-    guarda.apagar("pedido_id");
+  function voltarAoPedido(texto) {
+    clearInterval(vigia);
+    guarda.apagar("pedido_token");
     $("email").value = guarda.ler("pedido_email") || "";
     $("responsavel").value = guarda.ler("pedido_responsavel") || "";
-    aviso("msg-entrar", "");
+    aviso("msg-entrar", texto || "", "info");
     mostrar("tela-entrar");
-  });
+  }
+  $("pedir-de-novo").addEventListener("click", () => voltarAoPedido());
 
   // ---------- 3. Lista de atividades ----------
   function semCracha(e) {
@@ -558,6 +615,7 @@
     try {
       const r = await chamar({ acao: "listar", token: guarda.ler("cracha") });
       $("ola").textContent = "Olá, " + r.familia + "!";
+      $("ir-painel").hidden = guarda.ler("painel") !== "1";
       const ul = $("lista-sites");
       ul.replaceChildren();
       if (!r.sites.length) {
@@ -639,8 +697,9 @@
 
   // ---------- Início ----------
   if (guarda.ler("cracha")) carregarLista();
-  else if (guarda.ler("pedido_id")) abrirTelaCodigo();
+  else if (guarda.ler("pedido_token")) { abrirEspera(); conferirPedido(); }
   else mostrar("tela-entrar");
 </script>
+<script src="app.js" defer></script>
 </body>
 </html>
