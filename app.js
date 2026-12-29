@@ -24,12 +24,14 @@
   const fechada = () => { try { return localStorage.getItem(CHAVE); } catch { return null; } };
   const fecha = () => { try { localStorage.setItem(CHAVE, "1"); } catch {} faixas.forEach((f) => (f.hidden = true)); };
   const faixas = [...document.querySelectorAll(".app-faixa")];
-  if (!aparelho || noApp || fechada()) return;
+  if (!aparelho || noApp) return;
 
-  let convite = null;
+  let convite = null, instalado = false;
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); convite = e; });
   addEventListener("appinstalled", () => {
     try { localStorage.setItem(CHAVE, "1"); } catch {}
+    instalado = true;
+    lousa()?.querySelector("#baixar-app")?.remove();
     faixas.forEach((f) => (f.innerHTML = '<img src="icones/icone-192.png" alt=""><p role="status">App instalado<small>Abra pelo ícone novo.</small></p>'));
     if (janela.open) janela.close();
   });
@@ -60,16 +62,41 @@
   janela.querySelector("button").onclick = () => janela.close();
   janela.onclick = (e) => { if (e.target === janela) janela.close(); };
 
-  faixas.forEach((f) => {
+  const instala = async () => {
+    if (!convite) return janela.showModal();
+    const c = convite;
+    convite = null; // cada convite do navegador só vale uma vez
+    await c.prompt();
+  };
+
+  // Botão "Baixar o app" na lousa (menu verde) da plataforma, que abre dentro do #quadro.
+  // A plataforma redesenha o menu a cada tela, então o botão é recolocado sempre que ele sumir.
+  const quadro = document.getElementById("quadro");
+  const lousa = () => { try { return quadro.contentDocument?.getElementById("lado"); } catch { return null; } };
+  const naLousa = () => {
+    const menu = lousa(), contato = menu?.querySelector(".fim");
+    if (!contato || instalado || menu.querySelector("#baixar-app")) return;
+    const b = menu.ownerDocument.createElement("button");
+    b.id = "baixar-app";
+    b.type = "button";
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Baixar o app`;
+    b.style.cssText = "margin-top:auto;flex:none;justify-content:center;color:#1B1F3B;background:#FFD23F";
+    contato.style.marginTop = "4px";
+    b.onclick = () => { menu.ownerDocument.body.classList.remove("aberto"); instala(); };
+    contato.before(b);
+  };
+  quadro.addEventListener("load", () => {
+    const menu = lousa();
+    if (!menu) return;
+    naLousa();
+    new MutationObserver(naLousa).observe(menu, { childList: true });
+  });
+
+  if (!fechada()) faixas.forEach((f) => {
     const aviso = ios && f.dataset.onde === "lista" ? "No iPhone, o app pede a aprovação uma vez." : "É grátis.";
     f.innerHTML = `<img src="icones/icone-192.png" alt=""><p>Baixe o app<small>${aviso}</small></p><button class="app-instalar" type="button">Instalar</button><button class="app-fechar" type="button" aria-label="Fechar">×</button>`;
     f.querySelector(".app-fechar").onclick = fecha;
-    f.querySelector(".app-instalar").onclick = async () => {
-      if (!convite) return janela.showModal();
-      const c = convite;
-      convite = null; // cada convite do navegador só vale uma vez
-      await c.prompt();
-    };
+    f.querySelector(".app-instalar").onclick = instala;
     f.hidden = false;
   });
 })();

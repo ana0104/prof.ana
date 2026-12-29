@@ -9,5 +9,6 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.mode !== "navigate") return;
-  e.respondWith(fetch(e.request).catch(async () => (await caches.match("offline.html")) || Response.error()));
+  // "no-cache": confere sempre se há versão nova da página, para ninguém ver a antiga
+  e.respondWith(fetch(e.request, { cache: "no-cache" }).catch(async () => (await caches.match("offline.html")) || Response.error()));
 });

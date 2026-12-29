@@ -339,6 +339,13 @@
   .miudo { margin: 16px 0 0; font-size: .88rem; font-weight: 600; line-height: 1.45; color: var(--muted); }
   #tela-espera .comprar { margin: 18px 0 0; }
   @media (min-width: 640px) { #tela-espera .painel { padding: 28px 32px; margin-left: auto; margin-right: auto; } #tela-entrar .app-faixa + .painel { margin-top: 24px; } }
+  /* ---------- Abrindo ---------- */
+  #tela-abrindo.ativa { min-height: 65vh; min-height: 65dvh; display: grid; place-content: center; justify-items: center; gap: 18px; }
+  #tela-abrindo p { margin: 0; text-align: center; font: 400 1.7rem/1.1 "Bangers", Impact, sans-serif; letter-spacing: 1.2px; }
+  .andando { width: 200px; height: 10px; overflow: hidden; background: #DDE1EE; border-radius: 99px; }
+  .andando i { display: block; width: 40%; height: 100%; background: #2F6FEB; border-radius: 99px; animation: andando 1.2s ease-in-out infinite alternate; }
+  @keyframes andando { to { transform: translateX(150%); } }
+  @media (prefers-reduced-motion: reduce) { .andando i { width: 100%; animation: none; } }
   .ir-painel[hidden], .barra[hidden] { display: none; }
   .ir-painel { display: inline-block; margin: -8px 0 16px; padding: 10px 0; font-weight: 800; color: var(--blue); }
   #lista-nova[hidden], .anteriores[hidden] { display: none; }
@@ -431,6 +438,11 @@
       <p class="miudo">Assim que seu aparelho for aprovado, esta tela abre a plataforma sozinha. Pode fechar a página e voltar depois, neste mesmo aparelho: seu pedido fica guardado aqui.</p>
       <button id="pedir-de-novo" class="link" type="button">Digitei meus dados errado, quero pedir de novo</button>
     </div>
+  </section>
+
+  <section id="tela-abrindo" class="tela" role="status">
+    <p>Abrindo a plataforma…</p>
+    <div class="andando" aria-hidden="true"><i></i></div>
   </section>
 
   <section id="tela-lista" class="tela">
@@ -620,6 +632,7 @@
 
   async function carregarLista() {
     aviso("msg-lista", "");
+    mostrar("tela-abrindo"); // sem mostrar a lista enquanto a plataforma carrega
     try {
       const r = await chamar({ acao: "listar", token: guarda.ler("cracha") });
       $("ola").textContent = "Olá, " + r.familia + "!";
@@ -665,15 +678,12 @@
         (s === atual ? $("lista-nova") : ul).append(li);
       });
       if (atual) {
-        mostrar("tela-lista");
-        aviso("msg-lista", "Abrindo a plataforma…", "info");
         await abrirSite(atual.slug);
         return;
       }
       if (r.sites.length === 1) {
         // só uma atividade publicada (a plataforma): abre direto
         document.querySelector("#tela-site .barra").style.display = "none"; // sem a barra de cima
-        mostrar("tela-lista");
         await abrirSite(r.sites[0].slug);
         return;
       }
@@ -710,7 +720,9 @@
       $("quadro").srcdoc = html;
       mostrar("tela-site");
     } catch (e) {
-      if (minha === vez && !semCracha(e)) aviso("msg-lista", e.message);
+      if (minha !== vez || semCracha(e)) return;
+      mostrar("tela-lista");
+      aviso("msg-lista", e.message);
     }
   }
 
