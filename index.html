@@ -704,12 +704,24 @@
       "Licenciado para " + seguro + "</div>";
   }
 
+  // Visual da plataforma atual (só cores e formas; nada de matéria). Se não carregar, ela abre com o visual básico.
+  async function temaDaPlataforma() {
+    try {
+      const r = await fetch("tema.css", { cache: "no-cache", signal: AbortSignal.timeout(6000) });
+      return r.ok ? await r.text() : "";
+    } catch { return ""; }
+  }
+
   let vez = 0; // se a pessoa tocar em outra atividade enquanto uma carrega, vale a última
   async function abrirSite(slug) {
     const minha = ++vez;
     try {
-      const r = await chamar({ acao: "abrir", token: guarda.ler("cracha"), slug });
+      const [r, tema] = await Promise.all([
+        chamar({ acao: "abrir", token: guarda.ler("cracha"), slug }),
+        slug === PLATAFORMA_ATUAL ? temaDaPlataforma() : "",
+      ]);
       if (minha !== vez) return;
+      if (tema) r.html = r.html.replace("</head>", () => "<style>" + tema + "</style></head>");
       aviso("msg-lista", "");
       document.querySelector("#tela-site .barra").hidden = slug === PLATAFORMA_ATUAL; // ela já tem o botão Sair
       const html = /<\/body>/i.test(r.html)

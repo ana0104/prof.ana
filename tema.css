@@ -1,0 +1,37 @@
+/* Toque da plataforma 1 original: cartões brancos com borda e sombra coloridas, títulos de gibi, linhas finas */
+:root{--f:color-mix(in srgb,var(--c) 72%,var(--ink))}
+#tela,#tela *{--f:color-mix(in srgb,var(--c) 72%,var(--ink))}
+.tit,.sub{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.8px;line-height:1.08}
+.tit{font-size:35px}.sub{font-size:25px}
+.bt{border-radius:12px;box-shadow:3px 3px 0 #16337F}
+.bt.e{box-shadow:3px 3px 0 var(--f)}
+.bt.b{border-width:1.5px;box-shadow:3px 3px 0 #CDD1E0}
+.bt:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 #16337F}
+.bt:disabled{box-shadow:none}
+.cont,.res,.carta{border:1.5px solid var(--f);border-radius:14px;box-shadow:4px 4px 0 var(--f)}
+.mats{gap:16px}
+.mat{background:#fff;border:2px solid var(--f);border-radius:12px;box-shadow:5px 5px 0 var(--c)}
+.mat .bar{background:#ECEEF5}.mat .bar i{background:var(--f)}
+.mat,.jg{transition:transform .1s}
+@media (hover:hover){.mat:hover,.jg:hover{transform:translate(-2px,-2px)}}
+.recb{border:2px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 #FFD23F}
+.abas{gap:12px}
+.abas button{border:1.5px solid var(--ink);border-radius:10px}
+.abas [aria-current]{border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--c)}
+.atual{border:2px solid var(--f);border-radius:12px;box-shadow:5px 5px 0 var(--c)}
+.bol:not(.ok){border-color:var(--f);background:color-mix(in srgb,var(--c) 45%,#fff)}
+.quadro{border:1.5px solid var(--f);border-radius:14px}
+.jgs{gap:16px}
+.jg{background:#fff;border:2px solid var(--f);border-radius:12px;box-shadow:5px 5px 0 var(--c)}
+.jg>svg{background:var(--c)}
+.op,.caixas button{border-radius:12px}
+.passo{border:2px solid var(--f);border-radius:12px;box-shadow:5px 5px 0 var(--c)}.passo.c{background:#fff;border-color:var(--f)}
+.reco{row-gap:20px}
+/* resposta em balão de fala */
+.fb{position:relative;margin-top:8px}
+.fb::before{content:"";position:absolute;top:-9px;left:28px;border:10px solid transparent;border-top:0;border-bottom-color:#DDF7EC}.fb.n::before{border-bottom-color:#FFF1E8}
+@media (max-width:350px){.mats,.jgs{gap:13px}.tit{font-size:31px}.sub{font-size:23px}}
+@media (max-width:899px) and (orientation:landscape) and (max-height:500px){.tit{font-size:28px}.sub{font-size:21px}.fb{margin-top:4px}}
+@media (min-width:900px){.topo2 .nums{border:1.5px solid #C3C8DA;border-radius:14px}}
+@media (min-width:600px) and (max-width:899px) and (min-height:501px){.jg:not(.gr) div{padding:10px 9px 12px}.jg:not(.gr) .gibi{font-size:20px;letter-spacing:.4px}}
+@media (max-width:350px){.quadro{padding:12px}}
