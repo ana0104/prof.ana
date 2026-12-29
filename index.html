@@ -448,7 +448,7 @@
   <section id="tela-lista" class="tela">
     <div class="boasvindas">
       <h1 id="ola">Olá!</h1>
-      <p class="sub">Escolha uma atividade para começar.</p>
+      <p class="sub">Toque na plataforma para abrir.</p>
     </div>
     <a id="ir-painel" class="ir-painel" href="painel/" hidden>Painel de aprovação</a>
     <div id="msg-lista" class="msg" role="status"></div>
@@ -627,8 +627,9 @@
     return (m ? m[1] : titulo.trim()[0] || "?").toUpperCase();
   }
 
-  // A plataforma atual: abre direto para todas as famílias. As outras ficam na lista, em "Atividades anteriores".
+  // A plataforma atual: abre direto para todas as famílias. As antigas ficam escondidas (não foram apagadas). Para mostrar de novo: MOSTRAR_ANTIGAS = true.
   const PLATAFORMA_ATUAL = "plataforma-nova";
+  const MOSTRAR_ANTIGAS = false;
 
   async function carregarLista() {
     aviso("msg-lista", "");
@@ -640,7 +641,7 @@
       const ul = $("lista-sites");
       ul.replaceChildren();
       const atual = r.sites.find((s) => s.slug === PLATAFORMA_ATUAL);
-      const sites = atual ? [atual, ...r.sites.filter((s) => s !== atual)] : r.sites;
+      const sites = atual ? [atual, ...(MOSTRAR_ANTIGAS ? r.sites.filter((s) => s !== atual) : [])] : r.sites;
       $("lista-nova").replaceChildren();
       $("lista-nova").hidden = !atual;
       $("titulo-anteriores").hidden = !atual || sites.length < 2;
