@@ -342,6 +342,9 @@
   /* ---------- Abrindo ---------- */
   #tela-abrindo.ativa { min-height: 65vh; min-height: 65dvh; display: grid; place-content: center; justify-items: center; gap: 18px; }
   #tela-abrindo p { margin: 0; text-align: center; font: 400 1.7rem/1.1 "Bangers", Impact, sans-serif; letter-spacing: 1.2px; }
+  #abrindo-erro { width: min(340px, 86vw); text-align: center; }
+  #abrindo-erro[hidden], .andando[hidden] { display: none; }
+  #abrindo-erro .btn { margin-top: 14px; }
   .andando { width: 200px; height: 10px; overflow: hidden; background: #DDE1EE; border-radius: 99px; }
   .andando i { display: block; width: 40%; height: 100%; background: #2F6FEB; border-radius: 99px; animation: andando 1.2s ease-in-out infinite alternate; }
   @keyframes andando { to { transform: translateX(150%); } }
@@ -441,8 +444,12 @@
   </section>
 
   <section id="tela-abrindo" class="tela" role="status">
-    <p>Abrindo a plataforma…</p>
+    <p id="abrindo-texto">Abrindo a plataforma…</p>
     <div class="andando" aria-hidden="true"><i></i></div>
+    <div id="abrindo-erro" hidden>
+      <div id="msg-abrindo" class="msg erro"></div>
+      <button id="tentar" class="btn" type="button">Tentar de novo</button>
+    </div>
   </section>
 
   <section id="tela-lista" class="tela">
@@ -631,9 +638,37 @@
   const PLATAFORMA_ATUAL = "plataforma-nova";
   const MOSTRAR_ANTIGAS = false;
 
+  // "Abrindo…" ou, se deu erro, o aviso com "Tentar de novo". A lista não aparece para ninguém enquanto a plataforma atual existir.
+  function telaAbrindo(erro) {
+    $("abrindo-texto").textContent = erro ? "Não abriu" : "Abrindo a plataforma…";
+    document.querySelector("#tela-abrindo .andando").hidden = !!erro;
+    $("abrindo-erro").hidden = !erro;
+    $("msg-abrindo").textContent = erro || "";
+    mostrar("tela-abrindo");
+  }
+  $("tentar").addEventListener("click", () => carregarLista());
+
+  // No aparelho da professora, o Painel de aprovação fica no fim da lousa (menu verde) da plataforma.
+  $("quadro").addEventListener("load", () => {
+    const doc = $("quadro").contentDocument, menu = doc?.getElementById("lado");
+    if (!menu || guarda.ler("painel") !== "1") return;
+    const poe = () => {
+      if (menu.querySelector("#ir-painel") || !menu.querySelector(".fim")) return;
+      const b = doc.createElement("button");
+      b.id = "ir-painel";
+      b.type = "button";
+      b.textContent = "Painel de aprovação";
+      b.style.cssText = "flex:none;justify-content:center;font-size:15px;min-height:40px;text-decoration:underline";
+      b.onclick = () => { location.href = "painel/"; };
+      menu.append(b);
+    };
+    poe();
+    new MutationObserver(poe).observe(menu, { childList: true });
+  });
+
   async function carregarLista() {
     aviso("msg-lista", "");
-    mostrar("tela-abrindo"); // sem mostrar a lista enquanto a plataforma carrega
+    telaAbrindo(); // sem mostrar a lista enquanto a plataforma carrega
     try {
       const r = await chamar({ acao: "listar", token: guarda.ler("cracha") });
       $("ola").textContent = "Olá, " + r.familia + "!";
@@ -690,10 +725,7 @@
       }
       mostrar("tela-lista");
     } catch (e) {
-      if (!semCracha(e)) {
-        mostrar("tela-lista");
-        aviso("msg-lista", e.message);
-      }
+      if (!semCracha(e)) telaAbrindo(e.message);
     }
   }
 
@@ -724,13 +756,14 @@
         slug === PLATAFORMA_ATUAL ? pega("extra.js") : "",
       ]);
       if (minha !== vez) return;
-      if (tema) r.html = r.html.replace("</head>", () => "<style>" + tema + "</style></head>");
+      // sem o botão Sair: a plataforma é a única página
+      if (slug === PLATAFORMA_ATUAL) r.html = r.html.replace("</head>", () => "<style>" + tema + (MOSTRAR_ANTIGAS ? "" : "\n#sair{display:none!important}") + "</style></head>");
       if (extra) {
         const fim = r.html.lastIndexOf("</body>");
         r.html = r.html.slice(0, fim) + "<script>" + extra + "<\/script>" + r.html.slice(fim);
       }
       aviso("msg-lista", "");
-      document.querySelector("#tela-site .barra").hidden = slug === PLATAFORMA_ATUAL; // ela já tem o botão Sair
+      document.querySelector("#tela-site .barra").hidden = slug === PLATAFORMA_ATUAL; // ela já tem a barra dela
       const html = /<\/body>/i.test(r.html)
         ? r.html.replace(/<\/body>(?![\s\S]*<\/body>)/i, marcaDagua(r.familia) + "</body>")
         : r.html + marcaDagua(r.familia);
@@ -740,6 +773,7 @@
       mostrar("tela-site");
     } catch (e) {
       if (minha !== vez || semCracha(e)) return;
+      if (slug === PLATAFORMA_ATUAL && !MOSTRAR_ANTIGAS) return telaAbrindo(e.message);
       mostrar("tela-lista");
       aviso("msg-lista", e.message);
     }
