@@ -339,8 +339,11 @@
   .miudo { margin: 16px 0 0; font-size: .88rem; font-weight: 600; line-height: 1.45; color: var(--muted); }
   #tela-espera .comprar { margin: 18px 0 0; }
   @media (min-width: 640px) { #tela-espera .painel { padding: 28px 32px; margin-left: auto; margin-right: auto; } #tela-entrar .app-faixa + .painel { margin-top: 24px; } }
-  .ir-painel[hidden] { display: none; }
-  .ir-painel { display: inline-block; margin-top: 28px; padding: 10px 0; font-weight: 800; color: var(--blue); }
+  .ir-painel[hidden], .barra[hidden] { display: none; }
+  .ir-painel { display: inline-block; margin: -8px 0 16px; padding: 10px 0; font-weight: 800; color: var(--blue); }
+  #lista-nova[hidden], .anteriores[hidden] { display: none; }
+  #msg-lista { margin: 0 0 20px; }
+  .anteriores { margin: 36px 0 16px; font: 400 1.5rem/1.1 "Bangers", Impact, sans-serif; letter-spacing: 1.2px; }
   /* ---------- Baixe o app ---------- */
   .app-faixa { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 10px 6px 10px 12px; max-width: 1400px; background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; }
   .app-faixa[hidden] { display: none; }
@@ -435,10 +438,12 @@
       <h1 id="ola">Olá!</h1>
       <p class="sub">Escolha uma atividade para começar.</p>
     </div>
-    <ul id="lista-sites" class="lista"></ul>
-    <div id="msg-lista" class="msg"></div>
-    <div class="app-faixa" data-onde="lista" hidden></div>
     <a id="ir-painel" class="ir-painel" href="painel/" hidden>Painel de aprovação</a>
+    <div id="msg-lista" class="msg" role="status"></div>
+    <ul id="lista-nova" class="lista" hidden></ul>
+    <div class="app-faixa" data-onde="lista" hidden></div>
+    <h2 id="titulo-anteriores" class="anteriores" hidden>Atividades anteriores</h2>
+    <ul id="lista-sites" class="lista"></ul>
   </section>
 </div>
 
@@ -610,6 +615,9 @@
     return (m ? m[1] : titulo.trim()[0] || "?").toUpperCase();
   }
 
+  // A plataforma atual: abre direto para todas as famílias. As outras ficam na lista, em "Atividades anteriores".
+  const PLATAFORMA_ATUAL = "plataforma-nova";
+
   async function carregarLista() {
     aviso("msg-lista", "");
     try {
@@ -618,13 +626,18 @@
       $("ir-painel").hidden = guarda.ler("painel") !== "1";
       const ul = $("lista-sites");
       ul.replaceChildren();
+      const atual = r.sites.find((s) => s.slug === PLATAFORMA_ATUAL);
+      const sites = atual ? [atual, ...r.sites.filter((s) => s !== atual)] : r.sites;
+      $("lista-nova").replaceChildren();
+      $("lista-nova").hidden = !atual;
+      $("titulo-anteriores").hidden = !atual || sites.length < 2;
       if (!r.sites.length) {
         const li = document.createElement("li");
         li.className = "vazio";
         li.textContent = "Nenhuma atividade publicada ainda.";
         ul.append(li);
       }
-      r.sites.forEach((s, i) => {
+      sites.forEach((s, i) => {
         const [cor, fundo] = CORES[i % CORES.length];
         const li = document.createElement("li");
         const b = document.createElement("button");
@@ -649,8 +662,14 @@
         b.append(selo, texto, seta);
         b.addEventListener("click", () => ocupado(b, () => abrirSite(s.slug)));
         li.append(b);
-        ul.append(li);
+        (s === atual ? $("lista-nova") : ul).append(li);
       });
+      if (atual) {
+        mostrar("tela-lista");
+        aviso("msg-lista", "Abrindo a plataforma…", "info");
+        await abrirSite(atual.slug);
+        return;
+      }
       if (r.sites.length === 1) {
         // só uma atividade publicada (a plataforma): abre direto
         document.querySelector("#tela-site .barra").style.display = "none"; // sem a barra de cima
@@ -675,9 +694,14 @@
       "Licenciado para " + seguro + "</div>";
   }
 
+  let vez = 0; // se a pessoa tocar em outra atividade enquanto uma carrega, vale a última
   async function abrirSite(slug) {
+    const minha = ++vez;
     try {
       const r = await chamar({ acao: "abrir", token: guarda.ler("cracha"), slug });
+      if (minha !== vez) return;
+      aviso("msg-lista", "");
+      document.querySelector("#tela-site .barra").hidden = slug === PLATAFORMA_ATUAL; // ela já tem o botão Sair
       const html = /<\/body>/i.test(r.html)
         ? r.html.replace(/<\/body>(?![\s\S]*<\/body>)/i, marcaDagua(r.familia) + "</body>")
         : r.html + marcaDagua(r.familia);
@@ -686,7 +710,7 @@
       $("quadro").srcdoc = html;
       mostrar("tela-site");
     } catch (e) {
-      if (!semCracha(e)) aviso("msg-lista", e.message);
+      if (minha === vez && !semCracha(e)) aviso("msg-lista", e.message);
     }
   }
 
