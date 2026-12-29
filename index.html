@@ -705,10 +705,11 @@
       "Licenciado para " + seguro + "</div>";
   }
 
-  // Visual da plataforma atual (só cores e formas; nada de matéria). Se não carregar, ela abre com o visual básico.
-  async function temaDaPlataforma() {
+  // Completa a plataforma atual: tema.css (cores e formas) e extra.js ("Como estou indo?" e repetir os erros).
+  // Não têm matéria. Se não carregarem, a plataforma abre sem eles.
+  async function pega(arquivo) {
     try {
-      const r = await fetch("tema.css", { cache: "no-cache", signal: AbortSignal.timeout(6000) });
+      const r = await fetch(arquivo, { cache: "no-cache", signal: AbortSignal.timeout(6000) });
       return r.ok ? await r.text() : "";
     } catch { return ""; }
   }
@@ -717,12 +718,17 @@
   async function abrirSite(slug) {
     const minha = ++vez;
     try {
-      const [r, tema] = await Promise.all([
+      const [r, tema, extra] = await Promise.all([
         chamar({ acao: "abrir", token: guarda.ler("cracha"), slug }),
-        slug === PLATAFORMA_ATUAL ? temaDaPlataforma() : "",
+        slug === PLATAFORMA_ATUAL ? pega("tema.css") : "",
+        slug === PLATAFORMA_ATUAL ? pega("extra.js") : "",
       ]);
       if (minha !== vez) return;
       if (tema) r.html = r.html.replace("</head>", () => "<style>" + tema + "</style></head>");
+      if (extra) {
+        const fim = r.html.lastIndexOf("</body>");
+        r.html = r.html.slice(0, fim) + "<script>" + extra + "<\/script>" + r.html.slice(fim);
+      }
       aviso("msg-lista", "");
       document.querySelector("#tela-site .barra").hidden = slug === PLATAFORMA_ATUAL; // ela já tem o botão Sair
       const html = /<\/body>/i.test(r.html)
